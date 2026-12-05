@@ -16,9 +16,7 @@
   <property name="styleSheet">
    <string notr="true">QWidget#centralwidget{
 	border-image: url(:/images/images.jpg) 0 0 0 0 stretch stretch;
-    border-repeat: no-repeat ;
-	border-position: center;
-}
+    }
 </string>
   </property>
   <widget class="QWidget" name="centralwidget">
@@ -51,8 +49,8 @@
      <rect>
       <x>380</x>
       <y>60</y>
-      <width>151</width>
-      <height>101</height>
+      <width>899</width>
+      <height>578</height>
      </rect>
     </property>
     <property name="font">

@@ -1,138 +1,170 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>MainWindow</class>
- <widget class="QMainWindow" name="MainWindow">
+ <class>UserLoginWindow</class>
+ <widget class="QMainWindow" name="UserLoginWindow">
   <property name="geometry">
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>899</width>
-    <height>578</height>
+    <width>950</width>
+    <height>648</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>MainWindow</string>
+   <string>Satellite Tracking System - User Login</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">QWidget#centralwidget{
-	border-image: url(:/images/images.jpg) 0 0 0 0 stretch stretch;
-    border-repeat: no-repeat ;
-	border-position: center;
+   <string notr="true">
+QWidget#centralwidget {
+    border-image: url(:/images/Background.jpg) 0 0 0 0 stretch stretch;
 }
-</string>
+QLabel#label_title {
+    color: white;
+    font-family: 'Times New Roman';
+    font-size: 22pt;
+    font-weight: bold;
+}
+QLineEdit {
+    background-color: rgba(255, 255, 255, 185);
+    color: #111111;
+    border: 1px solid rgba(255, 255, 255, 210);
+    border-radius: 7px;
+    padding: 7px;
+    font-family: 'Times New Roman';
+    font-size: 12pt;
+}
+QLineEdit:focus {
+    background-color: rgba(255, 255, 255, 235);
+    border: 1px solid #4B91D1;
+}
+QPushButton {
+    background-color: rgba(255, 255, 255, 185);
+    color: #111111;
+    border: 1px solid rgba(255, 255, 255, 210);
+    border-radius: 7px;
+    padding: 7px;
+    font-family: 'Times New Roman';
+    font-size: 12pt;
+}
+QPushButton:hover {
+    background-color: rgba(255, 255, 255, 235);
+}
+  </string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <widget class="QLabel" name="label">
+   <widget class="QLineEdit" name="lineEdit_username">
     <property name="geometry">
      <rect>
-      <x>390</x>
-      <y>60</y>
-      <width>181</width>
+      <x>170</x>
+      <y>290</y>
+      <width>621</width>
+      <height>40</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>0</width>
+      <height>36</height>
+     </size>
+    </property>
+    <property name="placeholderText">
+     <string>Username</string>
+    </property>
+   </widget>
+   <widget class="QLineEdit" name="lineEdit_password">
+    <property name="geometry">
+     <rect>
+      <x>170</x>
+      <y>350</y>
+      <width>621</width>
+      <height>40</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>0</width>
+      <height>36</height>
+     </size>
+    </property>
+    <property name="echoMode">
+     <enum>QLineEdit::Password</enum>
+    </property>
+    <property name="placeholderText">
+     <string>Password</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="pushButton_login">
+    <property name="geometry">
+     <rect>
+      <x>410</x>
+      <y>420</y>
+      <width>151</width>
       <height>51</height>
      </rect>
     </property>
-    <property name="font">
-     <font>
-      <family>Times New Roman</family>
-      <pointsize>26</pointsize>
-      <weight>75</weight>
-      <bold>true</bold>
-     </font>
-    </property>
-    <property name="styleSheet">
-     <string notr="true">color: white;</string>
-    </property>
-    <property name="text">
-     <string>LOGIN </string>
-    </property>
-   </widget>
-   <widget class="QLabel" name="label_2">
-    <property name="geometry">
-     <rect>
-      <x>230</x>
-      <y>180</y>
-      <width>151</width>
-      <height>16</height>
-     </rect>
+    <property name="minimumSize">
+     <size>
+      <width>0</width>
+      <height>36</height>
+     </size>
     </property>
     <property name="font">
      <font>
       <family>Times New Roman</family>
       <pointsize>12</pointsize>
-      <weight>75</weight>
-      <bold>true</bold>
      </font>
     </property>
-    <property name="styleSheet">
-     <string notr="true">color: white;</string>
-    </property>
     <property name="text">
-     <string>Username/email:</string>
+     <string>LOGIN</string>
     </property>
    </widget>
-   <widget class="QLabel" name="label_3">
+   <widget class="QPushButton" name="btn_back">
     <property name="geometry">
      <rect>
-      <x>230</x>
-      <y>220</y>
+      <x>770</x>
+      <y>530</y>
       <width>151</width>
-      <height>16</height>
+      <height>51</height>
      </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>0</width>
+      <height>36</height>
+     </size>
     </property>
     <property name="font">
      <font>
       <family>Times New Roman</family>
       <pointsize>12</pointsize>
-      <weight>75</weight>
-      <bold>true</bold>
      </font>
     </property>
-    <property name="styleSheet">
-     <string notr="true">color: white;</string>
-    </property>
     <property name="text">
-     <string>Password:</string>
+     <string>BACK</string>
     </property>
    </widget>
-   <widget class="QLineEdit" name="lineEdit">
+   <widget class="QLabel" name="label">
     <property name="geometry">
      <rect>
-      <x>410</x>
-      <y>180</y>
-      <width>301</width>
-      <height>22</height>
-     </rect>
-    </property>
-   </widget>
-   <widget class="QLineEdit" name="lineEdit_2">
-    <property name="geometry">
-     <rect>
-      <x>410</x>
-      <y>220</y>
-      <width>301</width>
-      <height>22</height>
-     </rect>
-    </property>
-   </widget>
-   <widget class="QPushButton" name="pushButton">
-    <property name="geometry">
-     <rect>
-      <x>390</x>
-      <y>300</y>
-      <width>111</width>
-      <height>41</height>
+      <x>300</x>
+      <y>130</y>
+      <width>691</width>
+      <height>91</height>
      </rect>
     </property>
     <property name="font">
      <font>
       <family>Times New Roman</family>
-      <pointsize>16</pointsize>
+      <pointsize>37</pointsize>
       <weight>75</weight>
       <bold>true</bold>
      </font>
     </property>
+    <property name="styleSheet">
+     <string notr="true">COLOR: rgb(255, 255, 255)</string>
+    </property>
     <property name="text">
-     <string>log In</string>
+     <string>USER LOGIN </string>
     </property>
    </widget>
   </widget>
@@ -141,15 +173,13 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>899</width>
+     <width>950</width>
      <height>26</height>
     </rect>
    </property>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
- <resources>
-  <include location="resource.qrc"/>
- </resources>
+ <resources/>
  <connections/>
 </ui>

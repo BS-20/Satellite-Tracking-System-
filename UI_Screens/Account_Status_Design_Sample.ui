@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AccountStatusDesignSample</class>
+ <widget class="QMainWindow" name="AccountStatusDesignSample">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>899</width><height>578</height></rect></property>
+  <property name="windowTitle"><string>Account Status Design Sample</string></property>
+  <property name="styleSheet"><string notr="true">
+QWidget#centralwidget { border-image: url(:/images/bg.jpg) 0 0 0 0 stretch stretch; }
+QFrame#sidebarFrame, QFrame#mainFrame { background-color: rgba(255,255,255,225); border-radius: 12px; }
+QLabel { color: #111827; }
+QLabel#sidebarTitle { font-size: 18pt; font-weight: bold; }
+QLabel#mainTitle { font-size: 24pt; font-weight: bold; }
+QFrame#approvedRolesCard, QFrame#applicationsCard, QFrame#submissionsCard { background-color: #FFFFFF; border: 1px solid #D9E0E8; border-left: 5px solid #506B8A; border-radius: 8px; }
+QLabel#cardTitle { font-size: 12pt; font-weight: bold; color: #26374A; }
+QLabel#normalStatus { font-size: 11pt; }
+QLabel#approvedBadge { color: #176B36; background-color: #DDF3E4; border-radius: 8px; padding: 3px 8px; font-weight: bold; }
+QLabel#pendingBadge { color: #8A5A00; background-color: #FFF0C2; border-radius: 8px; padding: 3px 8px; font-weight: bold; }
+QLabel#noneBadge { color: #596579; background-color: #E7EBF0; border-radius: 8px; padding: 3px 8px; font-weight: bold; }
+QPushButton { background-color: white; color: #000000; border: 2px solid white; border-radius: 8px; padding: 12px; font-size: 14px; font-weight: bold; }
+QPushButton:hover { background-color: #EAF0FA; border-color: #D7E2F5; }
+QPushButton#btn_logout { background-color: #F1D3D3; border: none; }
+  </string></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout"><property name="spacing"><number>20</number></property><property name="leftMargin"><number>20</number></property><property name="topMargin"><number>20</number></property><property name="rightMargin"><number>20</number></property><property name="bottomMargin"><number>20</number></property>
+    <item><widget class="QFrame" name="sidebarFrame"><property name="minimumSize"><size><width>350</width><height>0</height></size></property><property name="maximumSize"><size><width>350</width><height>16777215</height></size></property><layout class="QVBoxLayout" name="sidebarLayout"><property name="spacing"><number>12</number></property><property name="leftMargin"><number>14</number></property><property name="topMargin"><number>14</number></property><property name="rightMargin"><number>14</number></property><property name="bottomMargin"><number>14</number></property>
+     <item><widget class="QLabel" name="sidebarTitle"><property name="text"><string>ACCOUNT STATUS</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+     <item><widget class="QFrame" name="approvedRolesCard"><layout class="QVBoxLayout" name="rolesLayout"><property name="spacing"><number>8</number></property><property name="leftMargin"><number>12</number></property><property name="topMargin"><number>11</number></property><property name="rightMargin"><number>12</number></property><property name="bottomMargin"><number>11</number></property>
+      <item><widget class="QLabel" name="rolesTitle"><property name="styleSheet"><string notr="true">font-weight: bold; color: #26374A; font-size: 12pt;</string></property><property name="text"><string>APPROVED OPERATOR ROLES</string></property></widget></item>
+      <item><layout class="QHBoxLayout" name="approvedRoleRow"><item><widget class="QLabel" name="roleValue"><property name="text"><string>Satellite Operator</string></property></widget></item><item><widget class="QLabel" name="approvedBadge"><property name="text"><string>APPROVED</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item></layout></item>
+     </layout></widget></item>
+     <item><widget class="QFrame" name="applicationsCard"><layout class="QVBoxLayout" name="applicationsLayout"><property name="spacing"><number>8</number></property><property name="leftMargin"><number>12</number></property><property name="topMargin"><number>11</number></property><property name="rightMargin"><number>12</number></property><property name="bottomMargin"><number>11</number></property>
+      <item><widget class="QLabel" name="applicationsTitle"><property name="styleSheet"><string notr="true">font-weight: bold; color: #26374A; font-size: 12pt;</string></property><property name="text"><string>OPERATOR APPLICATIONS</string></property></widget></item>
+      <item><layout class="QHBoxLayout" name="applicationRow"><item><widget class="QLabel" name="applicationValue"><property name="text"><string>NONE</string></property><property name="styleSheet"><string notr="true">color: #596579; font-weight: bold;</string></property></widget></item></layout></item>
+     </layout></widget></item>
+     <item><widget class="QFrame" name="submissionsCard"><layout class="QVBoxLayout" name="submissionsLayout"><property name="spacing"><number>8</number></property><property name="leftMargin"><number>12</number></property><property name="topMargin"><number>11</number></property><property name="rightMargin"><number>12</number></property><property name="bottomMargin"><number>11</number></property>
+      <item><widget class="QLabel" name="submissionsTitle"><property name="styleSheet"><string notr="true">font-weight: bold; color: #26374A; font-size: 12pt;</string></property><property name="text"><string>TECHNICAL SUBMISSIONS</string></property></widget></item>
+      <item><layout class="QHBoxLayout" name="submissionRow"><item><widget class="QLabel" name="submissionValue"><property name="text"><string>NONE</string></property><property name="styleSheet"><string notr="true">color: #596579; font-weight: bold;</string></property></widget></item></layout></item>
+     </layout></widget></item>
+     <item><spacer name="sidebarSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>30</height></size></property></spacer></item>
+     <item><widget class="QPushButton" name="btn_refresh_status"><property name="text"><string>REFRESH STATUS &amp; OPTIONS</string></property></widget></item>
+    </layout></widget></item>
+    <item><widget class="QFrame" name="mainFrame"><layout class="QVBoxLayout" name="mainLayout"><property name="spacing"><number>12</number></property><property name="leftMargin"><number>14</number></property><property name="topMargin"><number>14</number></property><property name="rightMargin"><number>14</number></property><property name="bottomMargin"><number>14</number></property>
+     <item><widget class="QLabel" name="mainTitle"><property name="text"><string>SATELLITE OPERATOR DASHBOARD</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+     <item><widget class="QPushButton" name="btn_view_sat"><property name="text"><string>VIEW SATELLITES</string></property></widget></item>
+     <item><widget class="QPushButton" name="btn_view_trans"><property name="text"><string>VIEW TRANSMITTERS</string></property></widget></item>
+     <item><widget class="QPushButton" name="btn_view_gs"><property name="text"><string>VIEW GROUND STATIONS</string></property></widget></item>
+     <item><widget class="QPushButton" name="btn_apply_op"><property name="text"><string>APPLY FOR ANOTHER OPERATOR ROLE</string></property></widget></item>
+     <item><widget class="QPushButton" name="btn_add_sat"><property name="text"><string>SUBMIT SATELLITE FOR REVIEW</string></property></widget></item>
+     <item><widget class="QPushButton" name="btn_add_trans"><property name="text"><string>ADD TRANSMITTER</string></property></widget></item>
+     <item><widget class="QPushButton" name="btn_req_obs"><property name="text"><string>REQUEST OBSERVATION</string></property></widget></item>
+     <item><spacer name="mainSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item>
+     <item><widget class="QPushButton" name="btn_logout"><property name="text"><string>LOG OUT</string></property></widget></item>
+    </layout></widget></item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar"><property name="geometry"><rect><x>0</x><y>0</y><width>899</width><height>578</height></rect></property></widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources><include location="../Images/resource.qrc"/></resources>
+ <connections/>
+</ui>

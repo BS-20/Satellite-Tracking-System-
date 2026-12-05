@@ -16,9 +16,7 @@
   <property name="styleSheet">
    <string notr="true">QWidget#centralwidget{
 	border-image: url(:/images/images.jpg) 0 0 0 0 stretch stretch;
-    border-repeat: no-repeat ;
-	border-position: center;
-}
+    }
 </string>
   </property>
   <widget class="QWidget" name="centralwidget">
@@ -27,8 +25,8 @@
      <rect>
       <x>270</x>
       <y>40</y>
-      <width>381</width>
-      <height>51</height>
+      <width>899</width>
+      <height>578</height>
      </rect>
     </property>
     <property name="font">
@@ -49,10 +47,10 @@
    <widget class="QPushButton" name="pushButton">
     <property name="geometry">
      <rect>
-      <x>330</x>
-      <y>160</y>
-      <width>271</width>
-      <height>61</height>
+      <x>290</x>
+      <y>140</y>
+      <width>331</width>
+      <height>71</height>
      </rect>
     </property>
     <property name="font">
@@ -62,16 +60,16 @@
      </font>
     </property>
     <property name="text">
-     <string>NEW REQUESTS</string>
+     <string>SUBMIT SATELLITE REQUEST</string>
     </property>
    </widget>
    <widget class="QPushButton" name="pushButton_3">
     <property name="geometry">
      <rect>
-      <x>330</x>
-      <y>270</y>
-      <width>271</width>
-      <height>61</height>
+      <x>290</x>
+      <y>230</y>
+      <width>331</width>
+      <height>71</height>
      </rect>
     </property>
     <property name="font">
@@ -81,7 +79,7 @@
      </font>
     </property>
     <property name="text">
-     <string>TRACKING SESSIONS </string>
+     <string>VIEW TRACKING SESSIONS </string>
     </property>
    </widget>
    <widget class="QPushButton" name="pushButton_4">
@@ -106,10 +104,10 @@
    <widget class="QPushButton" name="pushButton_5">
     <property name="geometry">
      <rect>
-      <x>330</x>
-      <y>370</y>
-      <width>271</width>
-      <height>61</height>
+      <x>290</x>
+      <y>320</y>
+      <width>331</width>
+      <height>71</height>
      </rect>
     </property>
     <property name="font">
@@ -119,7 +117,26 @@
      </font>
     </property>
     <property name="text">
-     <string>SATELLITES</string>
+     <string>VIEW SATELLITES</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="pushButton_6">
+    <property name="geometry">
+     <rect>
+      <x>290</x>
+      <y>410</y>
+      <width>331</width>
+      <height>71</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Times New Roman</family>
+      <pointsize>12</pointsize>
+     </font>
+    </property>
+    <property name="text">
+     <string>SUBMIT TRACKING REQUEST</string>
     </property>
    </widget>
   </widget>
@@ -128,7 +145,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>899</width>
+     <width>924</width>
      <height>26</height>
     </rect>
    </property>

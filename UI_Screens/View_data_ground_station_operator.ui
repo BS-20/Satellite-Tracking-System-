@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1251</width>
+    <height>618</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Ground Station Operator Dashboard</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QWidget#centralwidget {
+    background-color: #F4F6FA;
+}
+QFrame#sidebarFrame {
+    background-color: #E1E8F0;
+    border-radius: 10px;
+}
+QFrame#mainFrame {
+    background-color: rgba(255, 255, 255, 220);
+    border-radius: 10px;
+}
+QLabel {
+    color: #000000;
+}
+QTextBrowser#textBrowser_status {
+    background-color: transparent;
+    color: #000000;
+    border: none;
+    font-size: 14px;
+    padding: 0px;
+}
+QPushButton {
+    background-color: white;
+    color: #000000;
+    border: 2px solid white;
+    border-radius: 8px;
+    padding: 12px;
+    font-family: 'Times New Roman';
+    font-size: 14px;
+    font-weight: bold;
+}
+QPushButton:hover {
+    background-color: #EAF0FA;
+    border: 2px solid #D7E2F5;
+}
+QPushButton#btn_logout {
+    background-color: #F1D3D3;
+    color: #000000;
+    border: none;
+}
+QPushButton#btn_logout:hover {
+    background-color: #E8BDBD;
+}
+QWidget#centralwidget{
+    border-image: url(:/images/bg.jpg) 0 0 0 0 stretch stretch;
+    }
+</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout">
+    <property name="spacing">
+     <number>20</number>
+    </property>
+    <property name="leftMargin">
+     <number>20</number>
+    </property>
+    <property name="topMargin">
+     <number>20</number>
+    </property>
+    <property name="rightMargin">
+     <number>20</number>
+    </property>
+    <property name="bottomMargin">
+     <number>20</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="sidebarFrame">
+      <property name="minimumSize">
+       <size>
+        <width>300</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>300</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <layout class="QVBoxLayout" name="sidebarLayout">
+       <item>
+        <widget class="QLabel" name="label_status_title">
+         <property name="font">
+          <font>
+           <family>Times New Roman</family>
+           <pointsize>16</pointsize>
+           <weight>75</weight>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+          <string>ACCOUNT STATUS</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QTextBrowser" name="textBrowser_status"/>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_refresh_status">
+         <property name="text">
+          <string>REFRESH STATUS &amp; OPTIONS</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QFrame" name="mainFrame">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>891</width>
+        <height>578</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>899</width>
+        <height>644</height>
+       </size>
+      </property>
+      <widget class="QLabel" name="label_main_title">
+       <property name="geometry">
+        <rect>
+         <x>20</x>
+         <y>10</y>
+         <width>661</width>
+         <height>45</height>
+        </rect>
+       </property>
+       <property name="font">
+        <font>
+         <family>Times New Roman</family>
+         <pointsize>18</pointsize>
+         <weight>75</weight>
+         <bold>true</bold>
+        </font>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">color: rgb(0, 0, 0)</string>
+       </property>
+       <property name="text">
+        <string>GROUND STATION OPERATOR DASHBOARD</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignCenter</set>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btn_view_sat">
+       <property name="geometry">
+        <rect>
+         <x>11</x>
+         <y>68</y>
+         <width>151</width>
+         <height>45</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>VIEW SATELLITES</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btn_view_trans">
+       <property name="geometry">
+        <rect>
+         <x>11</x>
+         <y>125</y>
+         <width>175</width>
+         <height>45</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>VIEW TRANSMITTERS</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btn_view_gs">
+       <property name="geometry">
+        <rect>
+         <x>11</x>
+         <y>182</y>
+         <width>199</width>
+         <height>45</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>VIEW GROUND STATIONS</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pushButton">
+       <property name="geometry">
+        <rect>
+         <x>11</x>
+         <y>239</y>
+         <width>294</width>
+         <height>45</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>APPLY FOR ANOTHER OPERATOR ROLE</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btn_add_sat">
+       <property name="geometry">
+        <rect>
+         <x>11</x>
+         <y>296</y>
+         <width>250</width>
+         <height>45</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>SUBMIT SATELLITE FOR REVIEW</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btn_add_trans">
+       <property name="geometry">
+        <rect>
+         <x>11</x>
+         <y>353</y>
+         <width>159</width>
+         <height>45</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>ADD TRANSMITTER</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btn_req_obs">
+       <property name="geometry">
+        <rect>
+         <x>11</x>
+         <y>410</y>
+         <width>191</width>
+         <height>45</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>REQUEST OBSERVATION</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btn_add_gs">
+       <property name="geometry">
+        <rect>
+         <x>11</x>
+         <y>467</y>
+         <width>298</width>
+         <height>45</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>SUBMIT GROUND STATION FOR REVIEW</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btn_accept_obs">
+       <property name="geometry">
+        <rect>
+         <x>20</x>
+         <y>520</y>
+         <width>259</width>
+         <height>45</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>REVIEW OBSERVATION REQUESTS</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="btn_logout">
+       <property name="geometry">
+        <rect>
+         <x>11</x>
+         <y>593</y>
+         <width>865</width>
+         <height>40</height>
+        </rect>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>150</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>LOG OUT</string>
+       </property>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

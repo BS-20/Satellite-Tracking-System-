@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>899</width>
-    <height>578</height>
+    <width>950</width>
+    <height>648</height>
    </rect>
   </property>
   <property name="font">
@@ -24,8 +24,6 @@
   <property name="styleSheet">
    <string notr="true">QWidget#centralwidget{
 	border-image: url(:/images/Background.jpg) 0 0 0 0 stretch stretch;
-    border-repeat: no-repeat ;
-	border-position: center;
 }
 </string>
   </property>
@@ -33,10 +31,10 @@
    <widget class="QLabel" name="label">
     <property name="geometry">
      <rect>
-      <x>230</x>
-      <y>180</y>
-      <width>541</width>
-      <height>151</height>
+      <x>-11</x>
+      <y>160</y>
+      <width>981</width>
+      <height>201</height>
      </rect>
     </property>
     <property name="palette">
@@ -133,7 +131,7 @@
     <property name="font">
      <font>
       <family>Times New Roman</family>
-      <pointsize>27</pointsize>
+      <pointsize>50</pointsize>
       <weight>75</weight>
       <bold>true</bold>
      </font>
@@ -147,12 +145,15 @@
     <property name="text">
      <string>Satellite Tracking System</string>
     </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
    </widget>
    <widget class="QPushButton" name="pushButton">
     <property name="geometry">
      <rect>
-      <x>350</x>
-      <y>380</y>
+      <x>340</x>
+      <y>340</y>
       <width>101</width>
       <height>31</height>
      </rect>
@@ -160,7 +161,7 @@
     <property name="font">
      <font>
       <family>Times New Roman</family>
-      <pointsize>11</pointsize>
+      <pointsize>14</pointsize>
       <weight>75</weight>
       <bold>true</bold>
      </font>
@@ -176,8 +177,8 @@ background: rgb(20, 90, 176);</string>
    <widget class="QPushButton" name="pushButton_2">
     <property name="geometry">
      <rect>
-      <x>480</x>
-      <y>380</y>
+      <x>510</x>
+      <y>340</y>
       <width>91</width>
       <height>31</height>
      </rect>
@@ -185,7 +186,7 @@ background: rgb(20, 90, 176);</string>
     <property name="font">
      <font>
       <family>Times New Roman</family>
-      <pointsize>11</pointsize>
+      <pointsize>14</pointsize>
       <weight>75</weight>
       <bold>true</bold>
      </font>
@@ -201,8 +202,8 @@ background: rgb(20, 90, 176);</string>
    <widget class="QCheckBox" name="checkBox">
     <property name="geometry">
      <rect>
-      <x>430</x>
-      <y>420</y>
+      <x>340</x>
+      <y>400</y>
       <width>101</width>
       <height>41</height>
      </rect>
@@ -210,7 +211,7 @@ background: rgb(20, 90, 176);</string>
     <property name="font">
      <font>
       <family>Times New Roman</family>
-      <pointsize>11</pointsize>
+      <pointsize>14</pointsize>
       <weight>75</weight>
       <bold>true</bold>
      </font>
@@ -226,8 +227,8 @@ background: transparent;</string>
    <widget class="QCheckBox" name="checkBox_2">
     <property name="geometry">
      <rect>
-      <x>430</x>
-      <y>460</y>
+      <x>500</x>
+      <y>400</y>
       <width>101</width>
       <height>41</height>
      </rect>
@@ -235,7 +236,7 @@ background: transparent;</string>
     <property name="font">
      <font>
       <family>Times New Roman</family>
-      <pointsize>11</pointsize>
+      <pointsize>14</pointsize>
       <weight>75</weight>
       <bold>true</bold>
      </font>
@@ -254,7 +255,7 @@ background: transparent;</string>
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>899</width>
+     <width>950</width>
      <height>26</height>
     </rect>
    </property>
@@ -273,7 +274,7 @@ background: transparent;</string>
   </widget>
  </widget>
  <resources>
-  <include location="resource.qrc"/>
+  <include location="../Images/resource.qrc"/>
  </resources>
  <connections/>
 </ui>
