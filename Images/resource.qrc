@@ -3,5 +3,7 @@
         <file>Background.jpg</file>
 	<file>Background_02.jpg</file>
 	<file>images.jpg</file>
+	<file>bg.jpg</file>
+	<file>Backgroundnew.jpg</file>
     </qresource>
 </RCC>
