@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>899</width>
-    <height>578</height>
+    <width>950</width>
+    <height>648</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -17,7 +17,7 @@
    <property name="styleSheet">
     <string notr="true">
 QWidget#centralwidget {
-    background-color: #101820;
+    border-image: url(:/images/bg2.jpg) 0 0 0 0 stretch stretch;
 }
 QLabel {
     color: white;
@@ -423,13 +423,15 @@ QPushButton#pushButton_back {
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>899</width>
-     <height>578</height>
+     <width>950</width>
+     <height>648</height>
     </rect>
    </property>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
- <resources/>
+ <resources>
+  <include location="../Images/resource.qrc"/>
+ </resources>
  <connections/>
 </ui>

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>950</width>
+    <height>648</height>
+   </rect>
+  </property>
+  <property name="font">
+   <font>
+    <family>Times New Roman</family>
+   </font>
+  </property>
+  <property name="windowTitle">
+   <string>View Data</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#centralwidget {
+    border-image: url(:/images/bg2.jpg) 0 0 0 0 stretch stretch;
+}
+QPushButton {
+    background-color: rgba(255, 255, 255, 238);
+    color: #000000;
+    border: 2px solid rgba(255, 255, 255, 255);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-family: 'Times New Roman';
+    font-size: 18px;
+    font-weight: bold;
+}
+QPushButton:hover { background-color: #eaf0f7; border-color: #d7e2ef; }
+QPushButton:pressed { background-color: #d9e5f1; }</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QLabel" name="label_title">
+    <property name="geometry">
+     <rect>
+      <x>230</x>
+      <y>24</y>
+      <width>490</width>
+      <height>58</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Times New Roman</family>
+      <pointsize>32</pointsize>
+      <weight>75</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">color: white;</string>
+    </property>
+    <property name="text">
+     <string>VIEW DATA</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_view_satellites">
+    <property name="geometry">
+     <rect>
+      <x>80</x>
+      <y>112</y>
+      <width>370</width>
+      <height>82</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>VIEW SATELLITES</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_view_transmitters">
+    <property name="geometry">
+     <rect>
+      <x>500</x>
+      <y>112</y>
+      <width>370</width>
+      <height>82</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>VIEW TRANSMITTERS</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_view_ground_stations">
+    <property name="geometry">
+     <rect>
+      <x>80</x>
+      <y>212</y>
+      <width>370</width>
+      <height>82</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>VIEW GROUND STATIONS</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_view_antennas">
+    <property name="geometry">
+     <rect>
+      <x>500</x>
+      <y>212</y>
+      <width>370</width>
+      <height>82</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>VIEW ANTENNAS</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_view_users">
+    <property name="geometry">
+     <rect>
+      <x>80</x>
+      <y>312</y>
+      <width>370</width>
+      <height>82</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>VIEW USERS</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_view_observations">
+    <property name="geometry">
+     <rect>
+      <x>500</x>
+      <y>312</y>
+      <width>370</width>
+      <height>82</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>VIEW OBSERVATIONS</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_view_tracking_sessions">
+    <property name="geometry">
+     <rect>
+      <x>290</x>
+      <y>412</y>
+      <width>370</width>
+      <height>82</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>VIEW TRACKING SESSIONS</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btn_back">
+    <property name="geometry">
+     <rect>
+      <x>64</x>
+      <y>557</y>
+      <width>135</width>
+      <height>45</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <family>Times New Roman</family>
+      <pointsize>14</pointsize>
+      <weight>75</weight>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>BACK</string>
+    </property>
+   </widget>
+  </widget>
+ </widget>
+ <resources>
+  <include location="../Images/resource.qrc"/>
+ </resources>
+ <connections/>
+</ui>
