@@ -17,6 +17,8 @@ class DatabaseViewWindow(QDialog):
         "Satellite": "Satellite Information",
         "SatelliteTransmitter": "Transmitter Information",
         "GroundStation": "Ground Station Information",
+        "Antennas": "Antenna Information",
+        "ObservationRequests": "Observation Requests",
         "TrackingSession": "Tracking Sessions",
         "Users": "User Accounts",
     }
@@ -64,6 +66,8 @@ class DatabaseViewWindow(QDialog):
                     INNER JOIN dbo.TechnicalSubmission TS ON TS.SubmissionID = S.SubmissionID
                     WHERE TS.SStatus IN ('Approved', 'Imported')
                 """,
+                "Antennas": "SELECT * FROM dbo.Antennas",
+                "ObservationRequests": "SELECT * FROM dbo.ObservationRequests",
                 "TrackingSession": "SELECT * FROM dbo.TrackingSession",
                 "Users": "SELECT UserID, UserName, FirstName, LastName, EmailAddress FROM dbo.Users",
             }

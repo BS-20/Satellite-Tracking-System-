@@ -202,6 +202,11 @@ class AdminOperatorRequestsWindow(QtWidgets.QMainWindow):
             self.parent_window.show()
         self.close()
 
+    def closeEvent(self, event):
+        if self.parent_window:
+            self.parent_window.show()
+        super().closeEvent(event)
+
 
 if __name__ == "__main__":
     app = QtWidgets.QApplication(sys.argv)

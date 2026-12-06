@@ -150,6 +150,11 @@ class TechnicalSubmissionReviewWindow(QtWidgets.QMainWindow):
         if self.parent_window:
             self.parent_window.show()
 
+    def closeEvent(self, event):
+        if self.parent_window:
+            self.parent_window.show()
+        super().closeEvent(event)
+
 
 if __name__ == "__main__":
     app = QtWidgets.QApplication(sys.argv)
