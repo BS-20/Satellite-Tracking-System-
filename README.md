@@ -72,6 +72,28 @@ From the project root, with the virtual environment activated:
 python .\ConnectionScreens\main.py
 ```
 
+## Demo walkthrough
+
+The imported SatNOGS records are reference data. Their submissions belong to the
+`SatNOGS Dataset Import Service` account, which is not a sign-in account and
+cannot approve observation requests. To demonstrate the complete workflow, use
+stations submitted by an operator account:
+
+1. Create an administrator account from the Admin Sign Up screen.
+2. Create one user account, apply for **Ground Station Operator**, and have the
+   administrator approve the application.
+3. Sign in as that operator, submit a ground station for review, then approve
+   its technical submission as the administrator.
+4. Create a second user, apply for **Satellite Operator**, and have the
+   administrator approve it. As that user, submit a satellite for review and
+   have the administrator approve it; then add a transmitter to the satellite.
+5. As the satellite operator, request an observation at the demo ground
+   station. Choose a future date and a time that does not overlap another
+   pending or approved booking.
+6. Sign in as the ground station operator and approve the incoming request.
+   The app creates a tracking session, updates the station counters, and both
+   operators can view their related sessions from their dashboards.
+
 ## Notes
 
 - The Qt `.ui` files are loaded at runtime from `UI_Screens/`; keep that folder in place.
