@@ -17,6 +17,7 @@ class MenuWindow(QtWidgets.QMainWindow):
             load_ui(uic, "Menu-UI.ui", self)
             self.pushButton.clicked.connect(self.handle_login)
             self.pushButton_2.clicked.connect(self.handle_signup)
+            self.btn_close.clicked.connect(self.close)
             self.checkBox.clicked.connect(self.user_checked)
             self.checkBox_2.clicked.connect(self.admin_checked)
         except FileNotFoundError:
@@ -44,10 +45,16 @@ class MenuWindow(QtWidgets.QMainWindow):
         layout.addWidget(self.checkBox_2)
         self.pushButton = QtWidgets.QPushButton("LOG IN")
         self.pushButton_2 = QtWidgets.QPushButton("SIGN UP")
+        self.btn_close = QtWidgets.QPushButton("CLOSE")
+        self.btn_close.setStyleSheet(
+            "color: white; background: rgb(20, 90, 176); font: bold 14px 'Times New Roman';"
+        )
         layout.addWidget(self.pushButton)
         layout.addWidget(self.pushButton_2)
+        layout.addWidget(self.btn_close)
         self.pushButton.clicked.connect(self.handle_login)
         self.pushButton_2.clicked.connect(self.handle_signup)
+        self.btn_close.clicked.connect(self.close)
 
     def user_checked(self):
         if self.checkBox.isChecked():

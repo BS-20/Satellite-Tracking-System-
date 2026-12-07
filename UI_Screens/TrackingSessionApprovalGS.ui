@@ -101,6 +101,13 @@ QRadioButton { color: #000000; font-family: 'Times New Roman'; font-size: 11pt; 
           </widget>
          </item>
          <item>
+          <widget class="QLineEdit" name="lineEdit_search">
+           <property name="placeholderText">
+            <string>Search incoming requests</string>
+           </property>
+          </widget>
+         </item>
+         <item>
           <widget class="QTableWidget" name="tableWidget">
            <property name="editTriggers">
             <set>QAbstractItemView::NoEditTriggers</set>

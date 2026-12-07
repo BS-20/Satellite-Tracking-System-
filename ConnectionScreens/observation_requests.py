@@ -5,6 +5,7 @@ from PyQt6 import QtCore, QtWidgets, uic
 from PyQt6.QtWidgets import QMessageBox, QTableWidgetItem
 
 from db_connection import get_connection, load_ui, user_has_role
+from column_search import ColumnSearchControls, filter_table_rows
 
 
 def _make_combo_searchable(combo):
@@ -247,6 +248,11 @@ class GroundStationRequestReviewWindow(QtWidgets.QMainWindow):
             QtWidgets.QAbstractItemView.SelectionMode.SingleSelection
         )
         self.tableWidget.cellClicked.connect(self.display_selected_request)
+        self.lineEdit_search.setPlaceholderText("Search selected fields...")
+        self.search_controls = ColumnSearchControls(self.lineEdit_search, self.tableWidget)
+        self.search_controls.changed.connect(
+            lambda: self.filter_requests(self.lineEdit_search.text())
+        )
         self.radioButton.clicked.connect(lambda: self.decide_request("Approved"))
         self.radioButton_2.clicked.connect(lambda: self.decide_request("Rejected"))
         self.btn_refresh.clicked.connect(self.load_pending_requests)
@@ -279,6 +285,9 @@ class GroundStationRequestReviewWindow(QtWidgets.QMainWindow):
             self.tableWidget.setHorizontalHeaderLabels(
                 ["Request ID", "Satellite", "Ground Station", "Requested Time", "Date", "Requested By"]
             )
+            self.search_controls.set_columns(
+                ["Request ID", "Satellite", "Ground Station", "Requested Time", "Date", "Requested By"]
+            )
             self.tableWidget.setRowCount(len(rows))
             for index, row in enumerate(rows):
                 values = (
@@ -291,12 +300,20 @@ class GroundStationRequestReviewWindow(QtWidgets.QMainWindow):
                         QTableWidgetItem("" if value is None else str(value)),
                     )
             self.tableWidget.resizeColumnsToContents()
+            self.filter_requests(self.lineEdit_search.text())
             self.clear_details()
         except pyodbc.Error as error:
             QMessageBox.critical(self, "Database Error", f"Could not load requests:\n{error}")
         finally:
             if conn:
                 conn.close()
+
+    def filter_requests(self, search_text):
+        self.tableWidget.clearSelection()
+        self.clear_details()
+        filter_table_rows(
+            self.tableWidget, search_text, self.search_controls.selected_columns()
+        )
 
     def display_selected_request(self, row, _column):
         if row < 0 or row >= len(self.request_ids):

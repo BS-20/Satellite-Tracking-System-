@@ -10,6 +10,7 @@ from PyQt6.QtWidgets import (
 )
 
 from db_connection import get_connection, get_user_roles, load_ui
+from column_search import ColumnSearchControls, filter_table_rows
 
 
 class DatabaseViewWindow(QDialog):
@@ -34,15 +35,27 @@ class DatabaseViewWindow(QDialog):
         heading = QLabel(self.windowTitle())
         heading.setStyleSheet("font-size: 20px; font-weight: bold; padding: 8px;")
         layout.addWidget(heading)
+        self.search_input = QLineEdit()
+        self.search_input.setPlaceholderText("Search selected fields...")
+        layout.addWidget(self.search_input)
         self.table = QTableWidget()
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.table.setAlternatingRowColors(True)
         layout.addWidget(self.table)
+        self.search_controls = ColumnSearchControls(self.search_input, self.table)
+        self.search_controls.changed.connect(
+            lambda: self.filter_rows(self.search_input.text())
+        )
         close_button = QPushButton("Close")
         close_button.clicked.connect(self.accept)
         layout.addWidget(close_button)
         self.load_data()
+
+    def filter_rows(self, search_text):
+        filter_table_rows(
+            self.table, search_text, self.search_controls.selected_columns()
+        )
 
     def load_data(self):
         conn = None
@@ -77,6 +90,7 @@ class DatabaseViewWindow(QDialog):
             self.table.setColumnCount(len(columns))
             self.table.setRowCount(len(rows))
             self.table.setHorizontalHeaderLabels(columns)
+            self.search_controls.set_columns(columns)
             for row_index, row in enumerate(rows):
                 for column_index, value in enumerate(row):
                     self.table.setItem(
