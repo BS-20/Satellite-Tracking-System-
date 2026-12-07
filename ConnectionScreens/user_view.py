@@ -150,6 +150,24 @@ class OperatorRequestWindow(QDialog):
                                      LOWER(REPLACE(REPLACE(R.RoleName, ' ', ''), '_', ''))
                                  AND AR.RequestStatus = 'Pending'
                            ) THEN 'Pending'
+                           WHEN EXISTS
+                           (
+                               SELECT 1
+                               FROM dbo.UserRole UR
+                               INNER JOIN dbo.[Role] ExistingRole ON ExistingRole.RoleID = UR.RoleID
+                               WHERE UR.UserID = ?
+                                 AND ExistingRole.RoleName IN ('SatelliteOperator', 'GroundStationOperator')
+                                 AND ExistingRole.RoleName <> R.RoleName
+                           ) OR EXISTS
+                           (
+                               SELECT 1
+                               FROM dbo.AffiliationRequest AR
+                               WHERE AR.UserID = ? AND AR.RequestStatus = 'Pending'
+                                 AND LOWER(REPLACE(REPLACE(LTRIM(RTRIM(AR.RequestedRole)), ' ', ''), '_', ''))
+                                     IN ('satelliteoperator', 'groundstationoperator')
+                                 AND LOWER(REPLACE(REPLACE(LTRIM(RTRIM(AR.RequestedRole)), ' ', ''), '_', ''))
+                                     <> LOWER(REPLACE(REPLACE(R.RoleName, ' ', ''), '_', ''))
+                           ) THEN 'Locked'
                            ELSE 'Available'
                        END AS RoleState
                 FROM dbo.[Role] R
@@ -159,7 +177,7 @@ class OperatorRequestWindow(QDialog):
                     WHEN 'GroundStationOperator' THEN 2
                     ELSE 3 END
                 """,
-                (self.user_id, self.user_id),
+                (self.user_id, self.user_id, self.user_id, self.user_id),
             )
             self.role_combo.clear()
             available_indices = []
@@ -172,6 +190,8 @@ class OperatorRequestWindow(QDialog):
                     label += " (Request pending)"
                 elif role_state == "Active":
                     label += " (Already approved)"
+                elif role_state == "Locked":
+                    label += " (Another operator role is pending or approved)"
                 self.role_combo.addItem(label, role_name)
                 index = self.role_combo.count() - 1
                 if role_state == "Available":
@@ -218,23 +238,24 @@ class OperatorRequestWindow(QDialog):
                     SELECT 1
                     FROM dbo.UserRole UR
                     INNER JOIN dbo.[Role] R ON R.RoleID = UR.RoleID
-                    WHERE UR.UserID = ? AND R.RoleName = ?
+                    WHERE UR.UserID = ?
+                      AND R.RoleName IN ('SatelliteOperator', 'GroundStationOperator')
                 ) OR EXISTS
                 (
                     SELECT 1 FROM dbo.AffiliationRequest AR
                     WHERE AR.UserID = ?
-                      AND LOWER(REPLACE(REPLACE(LTRIM(RTRIM(AR.RequestedRole)), ' ', ''), '_', '')) =
-                          LOWER(REPLACE(REPLACE(?, ' ', ''), '_', ''))
+                      AND LOWER(REPLACE(REPLACE(LTRIM(RTRIM(AR.RequestedRole)), ' ', ''), '_', ''))
+                          IN ('satelliteoperator', 'groundstationoperator')
                       AND AR.RequestStatus IN ('Pending', 'Approved')
                 ) THEN 1 ELSE 0 END
                 """,
-                (self.user_id, requested_role, self.user_id, requested_role),
+                (self.user_id, self.user_id),
             )
             if cursor.fetchone()[0]:
                 conn.rollback()
                 QMessageBox.warning(
                     self, "Request Already Exists",
-                    "You already have this operator role or a pending request for it.",
+                    "Each account can have one operator role. You already have an approved operator role or a pending operator application.",
                 )
                 self.load_available_roles()
                 return
@@ -279,6 +300,7 @@ class ViewDataWindow(QtWidgets.QMainWindow):
         self._account_roles = set()
         self._affiliation_requests = []
         self._technical_submissions = []
+        self.operator_request_button = None
         self.refresh_dashboard()
 
     def refresh_dashboard(self):
@@ -350,12 +372,20 @@ class ViewDataWindow(QtWidgets.QMainWindow):
     def _connect_screen_actions(self):
         self.btn_view_sat.clicked.connect(lambda: self.show_database_table("Satellite"))
         self.btn_view_trans.clicked.connect(
-            lambda: self.show_database_table("SatelliteTransmitter")
+            lambda: self.show_database_table(
+                "Antennas" if self._screen_key == "ground_station_operator"
+                else "SatelliteTransmitter"
+            )
         )
         self.btn_view_gs.clicked.connect(lambda: self.show_database_table("GroundStation"))
-        self.btn_apply_op.clicked.connect(self.open_operator_request)
+        if self._screen_key == "user":
+            self.operator_request_button = self.findChild(QPushButton, "btn_apply_op")
+            if self.operator_request_button is None:
+                raise AttributeError("View_data-UI.ui is missing its operator-role request button.")
+            self.operator_request_button.clicked.connect(self.open_operator_request)
         self.btn_refresh_status.clicked.connect(self.refresh_dashboard)
         self.btn_logout.clicked.connect(self.go_back)
+        self.btn_tracking_sessions.clicked.connect(self.open_tracking_sessions)
         if self._screen_key == "user":
             return
         self.btn_add_sat.clicked.connect(self.submit_satellite)
@@ -448,17 +478,18 @@ class ViewDataWindow(QtWidgets.QMainWindow):
 
     def _update_screen_permissions(self):
         latest_states = self._latest_request_states()
-        can_apply = any(
-            role not in self._account_roles
-            and latest_states.get(role) not in ("Pending", "Approved")
-            for role in self.OPERATOR_ROLES
+        has_active_role = bool(self._account_roles.intersection(self.OPERATOR_ROLES))
+        has_pending_application = any(
+            latest_states.get(role) == "Pending" for role in self.OPERATOR_ROLES
         )
-        has_operator_history = bool(latest_states or self._account_roles.intersection(self.OPERATOR_ROLES))
-        self.btn_apply_op.setText(
-            "APPLY FOR ANOTHER OPERATOR ROLE"
-            if has_operator_history else "APPLY FOR OPERATOR ROLE"
+        if self.operator_request_button is not None:
+            self.operator_request_button.setText("APPLY FOR OPERATOR ROLE")
+            self.operator_request_button.setEnabled(
+                not has_active_role and not has_pending_application
+            )
+        self.btn_tracking_sessions.setVisible(
+            bool(self._account_roles.intersection(self.OPERATOR_ROLES))
         )
-        self.btn_apply_op.setEnabled(can_apply)
         if self._screen_key == "user":
             return
         self.btn_add_sat.setVisible("SatelliteOperator" in self._account_roles)
@@ -476,6 +507,15 @@ class ViewDataWindow(QtWidgets.QMainWindow):
     def open_operator_request(self):
         self.request_window = OperatorRequestWindow(self.user_id, self, self)
         self.request_window.exec()
+
+    def open_tracking_sessions(self):
+        from tracking_sessions import TrackingSessionsWindow
+
+        operator_roles = self._account_roles.intersection(self.OPERATOR_ROLES)
+        self.sessions_window = TrackingSessionsWindow(
+            self.user_id, operator_roles, self
+        )
+        self.sessions_window.show()
 
     def _run_submission_dialog(self, dialog_class):
         self.submission_window = dialog_class(self.user_id, self)

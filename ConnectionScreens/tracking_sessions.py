@@ -30,16 +30,30 @@ class TrackingSessionsWindow(QtWidgets.QMainWindow):
                 INNER JOIN dbo.Satellite S ON S.SatelliteID = TS.SatelliteID
                 INNER JOIN dbo.GroundStation G ON G.GStationID = TS.GStationID
             """
-            params = ()
-            if self.user_id is not None and self.role_name == "GroundStationOperator":
+            roles = (
+                {self.role_name} if isinstance(self.role_name, str)
+                else set(self.role_name or ())
+            )
+            filters = []
+            params = []
+            if self.user_id is not None and "SatelliteOperator" in roles:
                 query += """
-                    INNER JOIN dbo.TechnicalSubmission Sub
-                        ON Sub.SubmissionID = G.SubmissionID
-                    WHERE Sub.SubmittedByUserID = ?
+                    LEFT JOIN dbo.ObservationRequests O
+                        ON O.ORequestID = TS.ObservationRequestID
                 """
-                params = (self.user_id,)
+                filters.append("O.RequesterUserID = ?")
+                params.append(self.user_id)
+            if self.user_id is not None and "GroundStationOperator" in roles:
+                query += """
+                    LEFT JOIN dbo.TechnicalSubmission Sub
+                        ON Sub.SubmissionID = G.SubmissionID
+                """
+                filters.append("Sub.SubmittedByUserID = ?")
+                params.append(self.user_id)
+            if filters:
+                query += " WHERE (" + " OR ".join(filters) + ")"
             query += " ORDER BY TS.TSDate DESC, TS.StartTime DESC"
-            cursor.execute(query, params)
+            cursor.execute(query, tuple(params))
             rows = cursor.fetchall()
             self.tableWidget.setColumnCount(9)
             self.tableWidget.setHorizontalHeaderLabels(

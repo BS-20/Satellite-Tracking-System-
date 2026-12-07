@@ -1,4 +1,6 @@
 import sys
+import secrets
+import string
 from datetime import date
 
 import pyodbc
@@ -9,6 +11,42 @@ from PyQt6.QtWidgets import (
 )
 
 from db_connection import PROJECT_ROOT, get_connection, load_ui, user_has_role
+
+
+def _make_combo_searchable(combo):
+    combo.setEditable(True)
+    combo.setInsertPolicy(QComboBox.InsertPolicy.NoInsert)
+    completer = QtWidgets.QCompleter(combo.model(), combo)
+    completer.setCompletionMode(QtWidgets.QCompleter.CompletionMode.PopupCompletion)
+    completer.setFilterMode(QtCore.Qt.MatchFlag.MatchContains)
+    completer.setCaseSensitivity(QtCore.Qt.CaseSensitivity.CaseInsensitive)
+    combo.setCompleter(completer)
+    combo.setMaxVisibleItems(20)
+
+
+def _selected_combo_data(combo):
+    index = combo.currentIndex()
+    if index < 0 or combo.currentText() != combo.itemText(index):
+        return None
+    return combo.itemData(index)
+
+
+def _generate_transmitter_id(cursor):
+    """Generate a unique 22-character alphanumeric SatNOGS-style ID."""
+    alphabet = string.ascii_letters + string.digits
+    for _attempt in range(20):
+        transmitter_id = "".join(secrets.choice(alphabet) for _ in range(22))
+        cursor.execute(
+            """
+            SELECT TOP (1) 1
+            FROM dbo.SatelliteTransmitter WITH (UPDLOCK, HOLDLOCK)
+            WHERE TransmitterID = ?
+            """,
+            (transmitter_id,),
+        )
+        if cursor.fetchone() is None:
+            return transmitter_id
+    raise RuntimeError("Could not generate a unique transmitter ID. Please try again.")
 
 
 class SatelliteSubmissionDialog(QDialog):
@@ -31,7 +69,6 @@ class SatelliteSubmissionDialog(QDialog):
         title.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
         form = QFormLayout()
-        self.satellite_id = QLineEdit()
         self.name = QLineEdit()
         self.norad = QLineEdit()
         self.status = QLineEdit()
@@ -42,7 +79,6 @@ class SatelliteSubmissionDialog(QDialog):
         self.launch_date.setDate(QtCore.QDate.currentDate())
         self.description = QTextEdit()
         for label, widget in (
-            ("Satellite ID:", self.satellite_id),
             ("Satellite Name:", self.name),
             ("NORAD Number:", self.norad),
             ("Status:", self.status),
@@ -63,14 +99,32 @@ class SatelliteSubmissionDialog(QDialog):
         layout.addLayout(buttons)
 
     def submit(self):
-        satellite_id = self.satellite_id.text().strip()
         name = self.name.text().strip()
         norad_text = self.norad.text().strip()
-        if not satellite_id or not name:
-            QMessageBox.warning(self, "Missing Information", "Satellite ID and name are required.")
+        if not name or not norad_text:
+            QMessageBox.warning(
+                self, "Missing Information",
+                "Satellite name and NORAD number are required.",
+            )
             return
-        if norad_text and not norad_text.isdigit():
-            QMessageBox.warning(self, "Invalid NORAD Number", "Enter a whole number or leave it blank.")
+        if not norad_text.isascii() or not norad_text.isdecimal():
+            QMessageBox.warning(
+                self, "Invalid NORAD Number",
+                "NORAD number must contain digits only.",
+            )
+            return
+        if len(norad_text) > 10:
+            QMessageBox.warning(
+                self, "Invalid NORAD Number",
+                "NORAD number is outside the supported numeric range.",
+            )
+            return
+        norad_number = int(norad_text)
+        if not 1 <= norad_number <= 2_147_483_647:
+            QMessageBox.warning(
+                self, "Invalid NORAD Number",
+                "NORAD number must be a positive whole number within the supported range.",
+            )
             return
         conn = None
         try:
@@ -89,6 +143,9 @@ class SatelliteSubmissionDialog(QDialog):
                 (date.today(), self.user_id),
             )
             submission_id = cursor.fetchone()[0]
+            # SatelliteID is a required primary key. Pending rows get a private
+            # placeholder that the administrator replaces with the public ID.
+            pending_satellite_id = f"PENDING-{submission_id}"
             cursor.execute(
                 """
                 INSERT INTO dbo.Satellite
@@ -97,7 +154,7 @@ class SatelliteSubmissionDialog(QDialog):
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
-                    satellite_id, name, int(norad_text) if norad_text else None,
+                    pending_satellite_id, name, norad_number,
                     self.status.text().strip() or None,
                     self.alt_name.text().strip() or None,
                     self.country.text().strip() or None,
@@ -138,7 +195,6 @@ class GroundStationSubmissionDialog(QDialog):
         title.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
         form = QFormLayout()
-        self.station_id = QLineEdit()
         self.name = QLineEdit()
         self.location = QLineEdit()
         self.qth = QLineEdit()
@@ -146,7 +202,6 @@ class GroundStationSubmissionDialog(QDialog):
         self.longitude = QLineEdit()
         self.altitude = QLineEdit()
         for label, widget in (
-            ("Station ID:", self.station_id),
             ("Station Name:", self.name),
             ("Location:", self.location),
             ("QTH Locator:", self.qth),
@@ -166,10 +221,9 @@ class GroundStationSubmissionDialog(QDialog):
         layout.addLayout(buttons)
 
     def submit(self):
-        station_id = self.station_id.text().strip()
         name = self.name.text().strip()
-        if not station_id or not name:
-            QMessageBox.warning(self, "Missing Information", "Station ID and name are required.")
+        if not name:
+            QMessageBox.warning(self, "Missing Information", "Station name is required.")
             return
         try:
             latitude = float(self.latitude.text()) if self.latitude.text().strip() else None
@@ -199,6 +253,9 @@ class GroundStationSubmissionDialog(QDialog):
                 (date.today(), self.user_id),
             )
             submission_id = cursor.fetchone()[0]
+            # The database requires a primary key while the station is pending.
+            # The administrator replaces this placeholder with the next numeric ID.
+            pending_station_id = f"PENDING-{submission_id}"
             cursor.execute(
                 """
                 INSERT INTO dbo.GroundStation
@@ -207,7 +264,7 @@ class GroundStationSubmissionDialog(QDialog):
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
-                    station_id, name, self.location.text().strip() or None,
+                    pending_station_id, name, self.location.text().strip() or None,
                     self.qth.text().strip() or None, submission_id,
                     latitude, longitude, altitude,
                 ),
@@ -249,7 +306,7 @@ class TransmitterSubmissionDialog(QDialog):
 
         form = QFormLayout()
         self.satellite_combo = QComboBox()
-        self.transmitter_id = QLineEdit()
+        _make_combo_searchable(self.satellite_combo)
         self.frequency = QLineEdit()
         self.mode = QLineEdit()
         self.service = QLineEdit()
@@ -257,7 +314,6 @@ class TransmitterSubmissionDialog(QDialog):
         self.description = QLineEdit()
         for label, widget in (
             ("Satellite:", self.satellite_combo),
-            ("Transmitter ID:", self.transmitter_id),
             ("Center Frequency (MHz):", self.frequency),
             ("Mode:", self.mode),
             ("Service:", self.service),
@@ -305,19 +361,19 @@ class TransmitterSubmissionDialog(QDialog):
                 conn.close()
 
     def submit(self):
-        transmitter_id = self.transmitter_id.text().strip()
-        satellite_id = self.satellite_combo.currentData()
+        satellite_id = _selected_combo_data(self.satellite_combo)
         frequency_text = self.frequency.text().strip()
-        if not satellite_id or not transmitter_id or not frequency_text:
+        if not satellite_id or not frequency_text:
             QMessageBox.warning(
                 self, "Missing Information",
-                "Select a satellite and enter a transmitter ID and center frequency.",
+                "Select a satellite and enter a center frequency.",
             )
             return
         try:
-            center_frequency = float(frequency_text)
-            if center_frequency <= 0:
+            center_frequency_mhz = float(frequency_text)
+            if center_frequency_mhz <= 0:
                 raise ValueError("Center frequency must be greater than zero.")
+            center_frequency = center_frequency_mhz * 1_000_000
         except ValueError as error:
             QMessageBox.warning(self, "Invalid Frequency", str(error))
             return
@@ -332,6 +388,7 @@ class TransmitterSubmissionDialog(QDialog):
                     "An approved Satellite Operator role is required.",
                 )
                 return
+            transmitter_id = _generate_transmitter_id(cursor)
             cursor.execute(
                 """
                 INSERT INTO dbo.SatelliteTransmitter
@@ -349,12 +406,19 @@ class TransmitterSubmissionDialog(QDialog):
                 ),
             )
             conn.commit()
-            QMessageBox.information(self, "Transmitter Added", "The transmitter was added to the satellite.")
+            QMessageBox.information(
+                self, "Transmitter Added",
+                f"The transmitter was added to the satellite.\nGenerated Transmitter ID: {transmitter_id}",
+            )
             self.accept()
         except pyodbc.Error as error:
             if conn:
                 conn.rollback()
             QMessageBox.critical(self, "Database Error", f"Could not add transmitter:\n{error}")
+        except RuntimeError as error:
+            if conn:
+                conn.rollback()
+            QMessageBox.critical(self, "Transmitter ID Generation Failed", str(error))
         finally:
             if conn:
                 conn.close()

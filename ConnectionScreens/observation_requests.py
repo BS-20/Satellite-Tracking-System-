@@ -1,11 +1,28 @@
 import sys
-from datetime import date
 
 import pyodbc
-from PyQt6 import QtWidgets, uic
+from PyQt6 import QtCore, QtWidgets, uic
 from PyQt6.QtWidgets import QMessageBox, QTableWidgetItem
 
 from db_connection import get_connection, load_ui, user_has_role
+
+
+def _make_combo_searchable(combo):
+    combo.setEditable(True)
+    combo.setInsertPolicy(QtWidgets.QComboBox.InsertPolicy.NoInsert)
+    completer = QtWidgets.QCompleter(combo.model(), combo)
+    completer.setCompletionMode(QtWidgets.QCompleter.CompletionMode.PopupCompletion)
+    completer.setFilterMode(QtCore.Qt.MatchFlag.MatchContains)
+    completer.setCaseSensitivity(QtCore.Qt.CaseSensitivity.CaseInsensitive)
+    combo.setCompleter(completer)
+    combo.setMaxVisibleItems(20)
+
+
+def _selected_combo_data(combo):
+    index = combo.currentIndex()
+    if index < 0 or combo.currentText() != combo.itemText(index):
+        return None
+    return combo.itemData(index)
 
 
 class SatelliteObservationRequestWindow(QtWidgets.QDialog):
@@ -13,6 +30,10 @@ class SatelliteObservationRequestWindow(QtWidgets.QDialog):
         super().__init__(parent)
         self.user_id = user_id
         load_ui(uic, "SatelliteOperatorObservationRequest.ui", self)
+        for combo in (self.comboBox, self.comboBox_2, self.comboBox_3):
+            _make_combo_searchable(combo)
+        self.dateEdit.setDate(QtCore.QDate.currentDate())
+        self.dateEdit.setMinimumDate(QtCore.QDate.currentDate())
         self.comboBox.currentIndexChanged.connect(self.load_transmitters)
         self.pushButton.clicked.connect(self.submit_request)
         self.btnCancel.clicked.connect(self.reject)
@@ -76,10 +97,13 @@ class SatelliteObservationRequestWindow(QtWidgets.QDialog):
                 conn.close()
 
     def load_transmitters(self):
-        satellite_id = self.comboBox.currentData()
+        satellite_id = _selected_combo_data(self.comboBox)
         self.comboBox_3.clear()
         if not satellite_id:
+            self.comboBox_3.addItem("Select a satellite first", None)
+            self.comboBox_3.setEnabled(False)
             return
+        self.comboBox_3.setEnabled(True)
         conn = None
         try:
             conn = get_connection()
@@ -93,21 +117,32 @@ class SatelliteObservationRequestWindow(QtWidgets.QDialog):
                 """,
                 (satellite_id,),
             )
-            for transmitter_id, frequency, mode in cursor.fetchall():
+            transmitters = cursor.fetchall()
+            if not transmitters:
+                self.comboBox_3.addItem(
+                    "No transmitters linked to this satellite — add one first", None
+                )
+                self.comboBox_3.setEnabled(False)
+                return
+            for transmitter_id, frequency, mode in transmitters:
                 self.comboBox_3.addItem(
                     f"{frequency or 'Unknown'} Hz / {mode or 'Unknown'} ({transmitter_id})",
                     transmitter_id,
                 )
+            self.comboBox_3.setCurrentIndex(0)
         except pyodbc.Error as error:
+            self.comboBox_3.clear()
+            self.comboBox_3.addItem("Transmitter list could not be loaded", None)
+            self.comboBox_3.setEnabled(False)
             QMessageBox.critical(self, "Database Error", f"Could not load transmitters:\n{error}")
         finally:
             if conn:
                 conn.close()
 
     def submit_request(self):
-        satellite_id = self.comboBox.currentData()
-        station = self.comboBox_2.currentData()
-        transmitter_id = self.comboBox_3.currentData()
+        satellite_id = _selected_combo_data(self.comboBox)
+        station = _selected_combo_data(self.comboBox_2)
+        transmitter_id = _selected_combo_data(self.comboBox_3)
         if not satellite_id or not station or not transmitter_id:
             QMessageBox.warning(
                 self, "Missing Information",
@@ -115,10 +150,18 @@ class SatelliteObservationRequestWindow(QtWidgets.QDialog):
             )
             return
         station_id, ground_operator_user_id = station
+        requested_date = self.dateEdit.date().toPyDate()
         start_time = self.timeEdit.time().toString("HH:mm:ss")
         end_time = self.timeEdit_2.time().toString("HH:mm:ss")
         if start_time >= end_time:
             QMessageBox.warning(self, "Invalid Time", "The preferred end time must be after the start time.")
+            return
+        requested_start = QtCore.QDateTime(self.dateEdit.date(), self.timeEdit.time())
+        if requested_start <= QtCore.QDateTime.currentDateTime():
+            QMessageBox.warning(
+                self, "Invalid Observation Date",
+                "Choose a start date and time in the future.",
+            )
             return
 
         conn = None
@@ -136,6 +179,37 @@ class SatelliteObservationRequestWindow(QtWidgets.QDialog):
                 return
             cursor.execute(
                 """
+                SELECT TOP (1) 1
+                WHERE EXISTS
+                (
+                    SELECT 1
+                    FROM dbo.ObservationRequests O
+                    WHERE O.GStationID = ? AND O.RequestDate = ?
+                      AND O.RequestStatus IN ('Pending', 'Approved')
+                      AND O.RequestStartTime < ? AND O.RequestEndTime > ?
+                )
+                OR EXISTS
+                (
+                    SELECT 1
+                    FROM dbo.TrackingSession TS
+                    WHERE TS.GStationID = ? AND TS.TSDate = ?
+                      AND TS.StartTime < ? AND TS.EndTime > ?
+                )
+                """,
+                (
+                    station_id, requested_date, end_time, start_time,
+                    station_id, requested_date, end_time, start_time,
+                ),
+            )
+            if cursor.fetchone():
+                QMessageBox.warning(
+                    self, "Station Unavailable",
+                    "This ground station already has a pending, approved, or scheduled observation "
+                    "that overlaps the selected time. Choose another time.",
+                )
+                return
+            cursor.execute(
+                """
                 INSERT INTO dbo.ObservationRequests
                     (RequestStartTime, RequestEndTime, RequestDate,
                      RequesterUserID, GroundOperatorUserID, RequestStatus,
@@ -143,7 +217,7 @@ class SatelliteObservationRequestWindow(QtWidgets.QDialog):
                 VALUES (?, ?, ?, ?, ?, 'Pending', ?, ?, ?, ?)
                 """,
                 (
-                    start_time, end_time, date.today(), self.user_id,
+                    start_time, end_time, requested_date, self.user_id,
                     ground_operator_user_id, satellite_id, station_id,
                     transmitter_id, self.textEdit.toPlainText().strip() or None,
                 ),
@@ -332,6 +406,27 @@ class GroundStationRequestReviewWindow(QtWidgets.QMainWindow):
                         request[2], request[3], request[4],
                         request[9], request_id,
                     ),
+                )
+                cursor.execute(
+                    """
+                    UPDATE GS
+                    SET TotalObservations = ISNULL(GS.TotalObservations, 0) + 1,
+                        FutureObservations =
+                        (
+                            SELECT COUNT(*)
+                            FROM dbo.TrackingSession TS
+                            WHERE TS.GStationID = GS.GStationID
+                              AND
+                              (
+                                  TS.TSDate > CONVERT(date, GETDATE())
+                                  OR (TS.TSDate = CONVERT(date, GETDATE())
+                                      AND TS.StartTime > CONVERT(time, GETDATE()))
+                              )
+                        )
+                    FROM dbo.GroundStation GS
+                    WHERE GS.GStationID = ?
+                    """,
+                    (request[4],),
                 )
             conn.commit()
             QMessageBox.information(
