@@ -44,7 +44,6 @@ QPushButton#btn_logout { background-color: #F1D3D3; border: none; }
      <item><widget class="QPushButton" name="btn_view_sat"><property name="text"><string>VIEW SATELLITES</string></property></widget></item>
      <item><widget class="QPushButton" name="btn_view_trans"><property name="text"><string>VIEW TRANSMITTERS</string></property></widget></item>
      <item><widget class="QPushButton" name="btn_view_gs"><property name="text"><string>VIEW GROUND STATIONS</string></property></widget></item>
-     <item><widget class="QPushButton" name="btn_apply_op"><property name="text"><string>APPLY FOR ANOTHER OPERATOR ROLE</string></property></widget></item>
      <item><widget class="QPushButton" name="btn_add_sat"><property name="text"><string>SUBMIT SATELLITE FOR REVIEW</string></property></widget></item>
      <item><widget class="QPushButton" name="btn_add_trans"><property name="text"><string>ADD TRANSMITTER</string></property></widget></item>
      <item><widget class="QPushButton" name="btn_req_obs"><property name="text"><string>REQUEST OBSERVATION</string></property></widget></item>

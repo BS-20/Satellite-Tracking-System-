@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>MainWindow</class>
  <widget class="QMainWindow" name="MainWindow">
@@ -114,7 +114,7 @@ QWidget#centralwidget{
         </widget>
        </item>
        <item>
-        <widget class="QTextBrowser" name="textBrowser_status"/>
+        <widget class="QTextBrowser" name="textBrowser_status" />
        </item>
        <item>
         <widget class="QPushButton" name="btn_refresh_status">
@@ -183,6 +183,13 @@ color: rgb(0, 0, 0)</string>
         </widget>
        </item>
        <item>
+        <widget class="QPushButton" name="btn_tracking_sessions">
+         <property name="text">
+          <string>VIEW TRACKING SESSIONS</string>
+         </property>
+        </widget>
+       </item>
+       <item>
         <spacer name="verticalSpacer">
          <property name="orientation">
           <enum>Qt::Vertical</enum>
@@ -215,7 +222,7 @@ color: rgb(0, 0, 0)</string>
   </widget>
  </widget>
  <resources>
-  <include location="../Images/resource.qrc"/>
+  <include location="../Images/resource.qrc" />
  </resources>
- <connections/>
+ <connections />
 </ui>

@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>899</width>
-    <height>578</height>
+    <width>950</width>
+    <height>648</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -23,10 +23,10 @@
    <widget class="QLabel" name="label">
     <property name="geometry">
      <rect>
-      <x>240</x>
-      <y>40</y>
-      <width>899</width>
-      <height>578</height>
+      <x>229</x>
+      <y>-230</y>
+      <width>931</width>
+      <height>571</height>
      </rect>
     </property>
     <property name="font">
@@ -85,8 +85,8 @@
    <widget class="QPushButton" name="pushButton_3">
     <property name="geometry">
      <rect>
-      <x>840</x>
-      <y>470</y>
+      <x>830</x>
+      <y>550</y>
       <width>93</width>
       <height>28</height>
      </rect>
@@ -139,7 +139,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>964</width>
+     <width>950</width>
      <height>26</height>
     </rect>
    </property>
@@ -148,7 +148,7 @@
  </widget>
  <resources>
   <include location="../Images/resource.qrc"/>
-  <include location="resource.qrc"/>
+  <include location="../Images/resource.qrc"/>
  </resources>
  <connections/>
 </ui>

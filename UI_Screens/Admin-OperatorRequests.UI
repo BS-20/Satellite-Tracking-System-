@@ -26,6 +26,9 @@ QFrame#requestsPanel, QFrame#detailsPanel {
     background-color: white;
     border-radius: 10px;
 }
+QFrame#detailsPanel QLabel {
+    color: #24345B;
+}
 QLabel#panelTitle {
     color: #24345B;
     font-size: 16px;
@@ -271,27 +274,41 @@ QPushButton#pushButton_back {
             </widget>
            </item>
            <item row="5" column="0">
-            <widget class="QLabel" name="label_organization">
+            <widget class="QLabel" name="label_assetName">
              <property name="text">
-              <string>Organization:</string>
+              <string>Submitted Item:</string>
              </property>
             </widget>
            </item>
            <item row="5" column="1">
-            <widget class="QLineEdit" name="lineEdit_organization">
+            <widget class="QLineEdit" name="lineEdit_assetName">
              <property name="readOnly">
               <bool>true</bool>
              </property>
             </widget>
            </item>
            <item row="6" column="0">
+            <widget class="QLabel" name="label_organization">
+             <property name="text">
+              <string>Organization:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="6" column="1">
+            <widget class="QLineEdit" name="lineEdit_organization">
+             <property name="readOnly">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item row="7" column="0">
             <widget class="QLabel" name="label_status">
              <property name="text">
               <string>Request Status:</string>
              </property>
             </widget>
            </item>
-           <item row="6" column="1">
+           <item row="7" column="1">
             <widget class="QLineEdit" name="lineEdit_status">
              <property name="readOnly">
               <bool>true</bool>

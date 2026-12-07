@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>SatelliteObservationRequestDialog</class>
  <widget class="QWidget" name="SatelliteObservationRequestDialog">
@@ -18,7 +18,7 @@
 QDialog { background-color: #F2F2F2; }
 QLabel { color: #000000; font-family: 'Times New Roman'; font-size: 12pt; }
 QLabel#titleLabel { font-size: 22pt; font-weight: bold; }
-QComboBox, QTimeEdit, QTextEdit { background-color: white; color: #000000; border: 1px solid #D5D5D5; border-radius: 6px; padding: 6px; font-family: 'Times New Roman'; font-size: 11pt; }
+QComboBox, QDateEdit, QTimeEdit, QTextEdit { background-color: white; color: #000000; border: 1px solid #D5D5D5; border-radius: 6px; padding: 6px; font-family: 'Times New Roman'; font-size: 11pt; }
 QPushButton { background-color: white; color: #000000; border: 2px solid white; border-radius: 8px; padding: 12px; font-family: 'Times New Roman'; font-size: 12pt; font-weight: bold; }
 QPushButton:hover { background-color: #EAF0FA; border-color: #D7E2F5; }
   </string>
@@ -60,9 +60,6 @@ QPushButton:hover { background-color: #EAF0FA; border-color: #D7E2F5; }
     </spacer>
    </item>
    <item>
-    <widget class="QComboBox" name="comboBox"/>
-   </item>
-   <item>
     <layout class="QFormLayout" name="formLayout">
      <property name="horizontalSpacing">
       <number>18</number>
@@ -73,9 +70,12 @@ QPushButton:hover { background-color: #EAF0FA; border-color: #D7E2F5; }
      <item row="0" column="0">
       <widget class="QLabel" name="label_satellite">
        <property name="text">
-        <string>Satellite:</string>
+        <string>Satellite / ID:</string>
        </property>
       </widget>
+     </item>
+     <item row="0" column="1">
+      <widget class="QComboBox" name="comboBox" />
      </item>
      <item row="1" column="0">
       <widget class="QLabel" name="label_ground_station">
@@ -84,8 +84,25 @@ QPushButton:hover { background-color: #EAF0FA; border-color: #D7E2F5; }
        </property>
       </widget>
      </item>
+     <item row="3" column="0">
+      <widget class="QLabel" name="label_date">
+       <property name="text">
+        <string>Observation Date:</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="QDateEdit" name="dateEdit">
+       <property name="calendarPopup">
+        <bool>true</bool>
+       </property>
+       <property name="displayFormat">
+        <string>yyyy-MM-dd</string>
+       </property>
+      </widget>
+     </item>
      <item row="1" column="1">
-      <widget class="QComboBox" name="comboBox_2"/>
+      <widget class="QComboBox" name="comboBox_2" />
      </item>
      <item row="2" column="0">
       <widget class="QLabel" name="label_transmitter">
@@ -95,29 +112,29 @@ QPushButton:hover { background-color: #EAF0FA; border-color: #D7E2F5; }
       </widget>
      </item>
      <item row="2" column="1">
-      <widget class="QComboBox" name="comboBox_3"/>
+      <widget class="QComboBox" name="comboBox_3" />
      </item>
-     <item row="3" column="0">
+     <item row="4" column="0">
       <widget class="QLabel" name="label_start">
        <property name="text">
         <string>Preferred Start:</string>
        </property>
       </widget>
      </item>
-     <item row="3" column="1">
-      <widget class="QTimeEdit" name="timeEdit"/>
+     <item row="4" column="1">
+      <widget class="QTimeEdit" name="timeEdit" />
      </item>
-     <item row="4" column="0">
+     <item row="5" column="0">
       <widget class="QLabel" name="label_end">
        <property name="text">
         <string>Preferred End:</string>
        </property>
       </widget>
      </item>
-     <item row="4" column="1">
-      <widget class="QTimeEdit" name="timeEdit_2"/>
+     <item row="5" column="1">
+      <widget class="QTimeEdit" name="timeEdit_2" />
      </item>
-     <item row="5" column="0">
+     <item row="6" column="0">
       <widget class="QLabel" name="label_notes">
        <property name="text">
         <string>Additional Notes:</string>
@@ -127,7 +144,7 @@ QPushButton:hover { background-color: #EAF0FA; border-color: #D7E2F5; }
        </property>
       </widget>
      </item>
-     <item row="5" column="1">
+     <item row="6" column="1">
       <widget class="QTextEdit" name="textEdit">
        <property name="minimumSize">
         <size>
@@ -178,6 +195,6 @@ QPushButton:hover { background-color: #EAF0FA; border-color: #D7E2F5; }
    </item>
   </layout>
  </widget>
- <resources/>
- <connections/>
+ <resources />
+ <connections />
 </ui>

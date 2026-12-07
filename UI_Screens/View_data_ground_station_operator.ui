@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ui version="4.0">
  <class>MainWindow</class>
  <widget class="QMainWindow" name="MainWindow">
@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1251</width>
-    <height>618</height>
+    <width>1108</width>
+    <height>684</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -114,7 +114,7 @@ QWidget#centralwidget{
         </widget>
        </item>
        <item>
-        <widget class="QTextBrowser" name="textBrowser_status"/>
+        <widget class="QTextBrowser" name="textBrowser_status" />
        </item>
        <item>
         <widget class="QPushButton" name="btn_refresh_status">
@@ -128,192 +128,126 @@ QWidget#centralwidget{
     </item>
     <item>
      <widget class="QFrame" name="mainFrame">
-      <property name="sizePolicy">
-       <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
-        <horstretch>0</horstretch>
-        <verstretch>0</verstretch>
-       </sizepolicy>
-      </property>
-      <property name="minimumSize">
-       <size>
-        <width>891</width>
-        <height>578</height>
-       </size>
-      </property>
-      <property name="maximumSize">
-       <size>
-        <width>899</width>
-        <height>644</height>
-       </size>
-      </property>
-      <widget class="QLabel" name="label_main_title">
-       <property name="geometry">
-        <rect>
-         <x>20</x>
-         <y>10</y>
-         <width>661</width>
-         <height>45</height>
-        </rect>
+      <layout class="QVBoxLayout" name="verticalLayout">
+       <property name="spacing">
+        <number>12</number>
        </property>
-       <property name="font">
-        <font>
-         <family>Times New Roman</family>
-         <pointsize>18</pointsize>
-         <weight>75</weight>
-         <bold>true</bold>
-        </font>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">color: rgb(0, 0, 0)</string>
-       </property>
-       <property name="text">
-        <string>GROUND STATION OPERATOR DASHBOARD</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignCenter</set>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="btn_view_sat">
-       <property name="geometry">
-        <rect>
-         <x>11</x>
-         <y>68</y>
-         <width>151</width>
-         <height>45</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>VIEW SATELLITES</string>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="btn_view_trans">
-       <property name="geometry">
-        <rect>
-         <x>11</x>
-         <y>125</y>
-         <width>175</width>
-         <height>45</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>VIEW TRANSMITTERS</string>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="btn_view_gs">
-       <property name="geometry">
-        <rect>
-         <x>11</x>
-         <y>182</y>
-         <width>199</width>
-         <height>45</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>VIEW GROUND STATIONS</string>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="pushButton">
-       <property name="geometry">
-        <rect>
-         <x>11</x>
-         <y>239</y>
-         <width>294</width>
-         <height>45</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>APPLY FOR ANOTHER OPERATOR ROLE</string>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="btn_add_sat">
-       <property name="geometry">
-        <rect>
-         <x>11</x>
-         <y>296</y>
-         <width>250</width>
-         <height>45</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>SUBMIT SATELLITE FOR REVIEW</string>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="btn_add_trans">
-       <property name="geometry">
-        <rect>
-         <x>11</x>
-         <y>353</y>
-         <width>159</width>
-         <height>45</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>ADD TRANSMITTER</string>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="btn_req_obs">
-       <property name="geometry">
-        <rect>
-         <x>11</x>
-         <y>410</y>
-         <width>191</width>
-         <height>45</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>REQUEST OBSERVATION</string>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="btn_add_gs">
-       <property name="geometry">
-        <rect>
-         <x>11</x>
-         <y>467</y>
-         <width>298</width>
-         <height>45</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>SUBMIT GROUND STATION FOR REVIEW</string>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="btn_accept_obs">
-       <property name="geometry">
-        <rect>
-         <x>20</x>
-         <y>520</y>
-         <width>259</width>
-         <height>45</height>
-        </rect>
-       </property>
-       <property name="text">
-        <string>REVIEW OBSERVATION REQUESTS</string>
-       </property>
-      </widget>
-      <widget class="QPushButton" name="btn_logout">
-       <property name="geometry">
-        <rect>
-         <x>11</x>
-         <y>593</y>
-         <width>865</width>
-         <height>40</height>
-        </rect>
-       </property>
-       <property name="minimumSize">
-        <size>
-         <width>150</width>
-         <height>40</height>
-        </size>
-       </property>
-       <property name="text">
-        <string>LOG OUT</string>
-       </property>
-      </widget>
+       <item>
+        <widget class="QLabel" name="label_main_title">
+         <property name="font">
+          <font>
+           <family>Times New Roman</family>
+           <pointsize>24</pointsize>
+           <weight>75</weight>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: rgb(0, 0, 0)</string>
+         </property>
+         <property name="text">
+          <string>GROUND STATION OPERATOR DASHBOARD</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_view_sat">
+         <property name="text">
+          <string>VIEW SATELLITES</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_view_trans">
+         <property name="text">
+          <string>VIEW ANTENNAS</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_view_gs">
+         <property name="text">
+          <string>VIEW GROUND STATIONS</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_add_sat">
+         <property name="text">
+          <string>SUBMIT SATELLITE FOR REVIEW</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_add_trans">
+         <property name="text">
+          <string>ADD TRANSMITTER</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_req_obs">
+         <property name="text">
+          <string>REQUEST OBSERVATION</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_add_gs">
+         <property name="text">
+          <string>SUBMIT GROUND STATION FOR REVIEW</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_accept_obs">
+         <property name="text">
+          <string>REVIEW OBSERVATION REQUESTS</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_tracking_sessions">
+         <property name="text">
+          <string>VIEW TRACKING SESSIONS</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_logout">
+         <property name="minimumSize">
+          <size>
+           <width>150</width>
+           <height>40</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>LOG OUT</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
      </widget>
     </item>
    </layout>
   </widget>
  </widget>
- <resources/>
- <connections/>
+ <resources />
+ <connections />
 </ui>
